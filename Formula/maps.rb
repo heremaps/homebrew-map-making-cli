@@ -1,8 +1,8 @@
 class Maps < Formula
   desc "With the Command Line Interface you can access HERE Map Making service from a command line or with scripts."
-  url "https://github.com/heremaps/homebrew-map-making-cli/releases/download/18.6.45/maps_cli_2.13-18.6.45.tar.gz"
-  sha256 "5e81a08f546f9c0c2053eeeb5a8d02700edde13727ab95bb86fb7a979b9bd081"
-  version "18.6.45"
+  url "https://github.com/heremaps/homebrew-map-making-cli/releases/download/19.0.7/maps_cli_2.13-19.0.7.tar.gz"
+  sha256 "3cefaefe5171e404dc54d6ec63629b161ea32dcfe5233d0c59ae7da646b86c8d"
+  version "19.0.7"
   license "Proprietary"
 
   depends_on "openjdk@21"
@@ -10,7 +10,7 @@ class Maps < Formula
   def install
     prefix.install "HERE_NOTICE"
     prefix.install "LICENSE"
-    libexec.install "cli_2.13-18.6.45.jar"
+    libexec.install "cli_2.13-19.0.7.jar"
     # There are two versions of variables: build time and runtime
     # JAVA_VERSION, ALLOW_DEEP_REFLECTION, 2 and @ needs to be preserved during build time by using $ instead of $
     (bin/"maps").write <<~EOS
@@ -21,7 +21,7 @@ class Maps < Formula
       if ! [[ "$JAVA_VERSION" =~ ^1"."+ ]]; then
         ALLOW_DEEP_REFLECTION="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens=java.base/sun.security.util=ALL-UNNAMED"
       fi
-      exec "${JAVA_HOME}/bin/java" ${ALLOW_DEEP_REFLECTION:-} -Dfile.encoding=UTF8 -cp "#{libexec}/cli_2.13-18.6.45.jar" "com.here.platform.cli.MapsMain" "$@"
+      exec "${JAVA_HOME}/bin/java" ${ALLOW_DEEP_REFLECTION:-} -Dfile.encoding=UTF8 -cp "#{libexec}/cli_2.13-19.0.7.jar" "com.here.platform.cli.MapsMain" "$@"
     EOS
   end
 
